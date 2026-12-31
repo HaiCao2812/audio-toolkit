@@ -23,3 +23,12 @@ plt.xlabel("Frequencies (Hz)")
 plt.ylabel("Magnitude")
 plt.title("Spectrum of the first note")
 plt.show()
+
+n= int(0.4 * sample_rate)
+
+for i in range(4) :
+    note = audio[i*n : (i+1)*n]
+    spectrum = np.abs(np.fft.rfft(note))
+    freqs = np.fft.rfftfreq(len(note), d=1 / sample_rate)
+    peak = np.argmax(spectrum)
+    print("note", i, ":", freqs[peak], "Hz")
